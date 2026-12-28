@@ -57,7 +57,7 @@ You need `git`, `rsync` and a coding agent. Commit or back up your project first
 - Shell commands run in a sandbox that limits what they can read, write and reach on the network. They cannot leave it.
 - Claude asks before deleting with `rm`, and before it commits, merges or pushes.
 
-Expect some friction. Tools that keep caches or settings in your home folder may fail until you allow those folders, and network access may need your approval. The sandbox works on macOS, Linux and WSL. Where it cannot start, Claude Code is set to stop instead of running without it.
+Expect some friction. Tools that keep caches or settings in your home folder may fail until you allow those folders, and network access may need your approval. Claude may also be unable to push, because the sandbox hides your GitHub login. Run `git push` yourself in a terminal. The sandbox works on macOS, Linux and WSL. Where it cannot start, Claude Code is set to stop instead of running without it.
 
 If you already have a `.claude/settings.json`, the copy command keeps yours, and you must merge the two by hand.
 
