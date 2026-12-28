@@ -1,0 +1,67 @@
+# For humans: read this first
+
+The other files here are mostly written for coding agents, such as Claude Code. This one is for you.
+
+## What this is
+A set of rules and document templates that you copy into a software project. They tell a coding agent how to work there: what it may touch, when it must ask, how it must test, and when work counts as done.
+
+The documents also work as the project's memory. An agent forgets everything between sessions, so requirements, decisions and tasks are written down where the next session can read them.
+
+There is no application here, and nothing to install. The pack does not depend on a language or platform.
+
+## What you are signing up for
+The rules are strict on purpose.
+
+- **You approve the work.** The agent proposes a change and waits. No task or branch is closed until you say so.
+- **Every automated test must pass**, with full coverage, including tests of things that should fail.
+- **Security bugs always block**, no matter how minor. Not even you can approve one.
+- **Performance regressions block**, unless you approve that specific one with a valid reason.
+- **The agent stays in the project folder.** It asks before deleting files.
+- **The agent will argue with you** when it has evidence that you are wrong.
+
+This is slower than letting an agent run freely. For a throwaway experiment, it is probably too much.
+
+## Add it to your project
+You need `git`, `rsync` and a coding agent. Commit or back up your project first.
+
+1. Get the pack:
+
+   ```sh
+   git clone https://github.com/Arve/agent-starter-pack.git
+   cd agent-starter-pack
+   ```
+
+2. See what would be copied. Replace the path with your project's folder, which must already exist. The `n` in `-avn` means that nothing is changed yet:
+
+   ```sh
+   rsync -avn --ignore-existing --exclude=/.git --exclude=/README.md --exclude=/HUMANS.md --exclude=/LICENSE ./ /path/to/your/project/
+   ```
+
+3. If the list looks right, run the same command with `-av` instead of `-avn`.
+
+   Files that you already have are never overwritten. This also means that they are skipped, so if you have your own `AGENTS.md`, `CLAUDE.md` or `.gitignore`, add the pack's contents to them by hand. Without `AGENTS.md` and `CLAUDE.md`, the agent may never see the rules.
+
+   `LICENSE` is left out on purpose. It puts this pack in the public domain, and copying it could say the same about your project.
+
+4. Open **your project**, not this repository, in your editor, and start an agent session there.
+5. Paste the setup prompt from [START-HERE.md](START-HERE.md). The agent interviews you, and fills in the templates when you have approved a summary.
+6. Read what it wrote, `AGENTS.md` and `AGENT-SAFETY.md` above all. You are the one who has to agree with them.
+7. Delete `START-HERE.md` and `OPTIONAL-RULES.md` from your project.
+
+`Scripts/build.sh` and `Scripts/test.sh` fail until setup has filled in your project's own commands. That is intended.
+
+## What to read
+| File | Why |
+|---|---|
+| [START-HERE.md](START-HERE.md) | Setup, and what each file is for |
+| [AGENTS.md](AGENTS.md) | How the agent must work |
+| [AGENT-SAFETY.md](AGENT-SAFETY.md) | What the agent must never do |
+| [OPTIONAL-RULES.md](OPTIONAL-RULES.md) | Rules that suit only some projects |
+
+## What it cannot promise
+Rules in a document are instructions, not a lock. An agent can misread or ignore them. Keep backups, commit often, read what the agent asks you to approve, and use your tool's sandbox and permission settings.
+
+The pack is new, and its setup has not yet been tried in a real project.
+
+## Licence
+Public domain, under the [Unlicense](LICENSE). Use it, change it and share it as you like. It comes with no warranty.
