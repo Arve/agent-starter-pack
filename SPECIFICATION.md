@@ -33,6 +33,7 @@ Write one testable statement for each requirement. Put the reason in `DECISIONS.
 | BUILD-002 | The build script MUST support debug and production configurations. |
 | BUILD-003 | External dependencies SHOULD be avoided. Each one MUST be approved and recorded in `DECISIONS.md`. |
 | BUILD-004 | The required tools and their versions MUST be recorded, so that builds can be repeated. |
+| BUILD-005 | During development and testing, all files that the application creates MUST be in a folder in the repository that git ignores. |
 
 ## 5. Features
 Add one section for each area, with its own prefix.
@@ -47,7 +48,24 @@ Add one section for each area, with its own prefix.
 |---|---|
 | SEC-001 | {{WHAT_DATA_MAY_LEAVE_THE_DEVICE_IF_ANY}} |
 | SEC-002 | A security bug is a blocking bug, no matter how minor. Work MUST NOT be approved, merged or released while a known security bug is unfixed. No one can approve an exception. |
-| SEC-003 | Automated security checks MUST run with the tests. A finding counts as a bug until evidence shows that it is false. |
+| SEC-003 | Automated security checks MUST run with the tests. They MUST examine only the project's own code and dependencies, and MUST NOT scan or attack a running service (SAFE-000). A finding counts as a bug until evidence shows that it is false. |
+
+### 6.1 Behaviour as a network client
+| ID | Requirement |
+|---|---|
+| NET-001 | The application MUST NOT behave like an attack on any service, even by accident, such as by flooding it with requests. |
+
+### 6.2 Development by agents
+Agents write all the code. The working rules are in `AGENTS.md` and `AGENT-SAFETY.md`.
+
+| ID | Requirement |
+|---|---|
+| AGENT-001 | A task or branch MUST NOT be closed before a human has approved it. Approval cannot override SEC-002, and a performance regression needs the specific approval in PERF-001. |
+| AGENT-002 | Agents MUST NOT read or write outside the project folder before the user has approved that folder. They ask once for each folder. |
+| AGENT-003 | Agents MUST NOT contact a service or device that they did not start themselves, before the user has approved it. This includes services on the same computer. |
+| AGENT-004 | Agents MUST NOT do anything that even remotely resembles penetration testing. The single exception is when the user gives one IP address, a service, its port number and a very explicit reason (SAFE-000). |
+| AGENT-005 | Limits on agents MUST be harder than written rules and the agent's own safety limits. They MUST be enforced by something that the agent cannot change. |
+| AGENT-006 | The limits MUST work on a single computer. They MUST NOT require a virtual machine, a server farm or a paid service. |
 
 ## 7. Performance
 | ID | Requirement |
@@ -65,6 +83,7 @@ Add one section for each area, with its own prefix.
 | TEST-004 | All automated tests MUST pass before work is approved or merged. |
 | TEST-005 | Automated tests MUST cover every implemented requirement, and every line and branch of the code. Each exclusion needs a reason and the user's approval. |
 | TEST-006 | Tests MUST include cases that should fail, such as invalid input, refused access and broken dependencies. Such a test passes only when the expected failure happens for the expected reason. |
+| TEST-007 | Automated tests MUST contact only fakes that the test itself started, not other services, including those on the same computer. |
 
 ## 9. Open decisions
 These MUST NOT be guessed. When one is resolved, keep the row and refer to the decision.
@@ -72,6 +91,8 @@ These MUST NOT be guessed. When one is resolved, keep the row and refer to the d
 | ID | Question | Status |
 |---|---|---|
 | TBD-001 | {{QUESTION}} | Open |
+| TBD-002 | How are the limits on agents enforced outside the agent's control (AGENT-005)? | Open |
+| TBD-003 | Which limits must network clients have, and how are they enforced (NET-001)? `OPTIONAL-RULES.md` has suggestions. | Open |
 
 ## 10. Versions of this document
 - **Patch:** clarifications that do not change behaviour.

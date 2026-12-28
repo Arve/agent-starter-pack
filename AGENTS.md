@@ -2,6 +2,8 @@
 
 You are working on {{PROJECT_NAME}}, {{ONE_LINE_DESCRIPTION}}.
 
+**ABSOLUTE HARD RULE: do not perform anything that even remotely resembles penetration testing, on this computer, the local network or the internet.** The single exception is in `AGENT-SAFETY.md` (SAFE-000).
+
 ## Before starting work
 1. Read `AGENT-SAFETY.md`. It applies to everything you do. Work only in the folders it allows.
 2. Read `SPECIFICATION.md`.
@@ -20,9 +22,13 @@ You are working on {{PROJECT_NAME}}, {{ONE_LINE_DESCRIPTION}}.
 
 ### Limits
 - Never modify {{PROTECTED_DATA}}: not from the application, scripts, tests or agent commands. Tests use synthetic data in temporary folders under `.build/`.
+- Ask once before touching any folder outside the project, even to read (`AGENT-SAFETY.md`, "Asking for another folder").
+- Do not contact, scan or probe any service that you did not start yourself, on this computer, the local network or the internet, before the user has approved it (`AGENT-SAFETY.md`, "Real network access").
+- During development, the application creates files only in a folder in the repository that git ignores (BUILD-005).
 - Do not introduce external dependencies without approval.
 - Do not introduce cloud services, telemetry or other network use without approval.
 - Do not commit secrets or private data. Remove geolocation, such as GPS coordinates in photos, from files that are added to the project, unless the user has said that it matters.
+- An application that uses the network must not behave like an attack on any service, even by accident (NET-001).
 - Preserve module boundaries (`ARCHITECTURE.md`).
 
 ### Tests and quality
@@ -85,4 +91,4 @@ The user can make mistakes, including approving something that is a real bug. Ar
 - Read only the subsystem specifications that the task needs.
 - Read `TASKS-ARCHIVE.md` only when the history of a completed task matters.
 
-Made from agent-starter-pack 0.2.0.
+Made from agent-starter-pack 0.3.0.

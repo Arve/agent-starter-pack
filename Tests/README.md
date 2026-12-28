@@ -8,6 +8,7 @@ Run everything with `Scripts/test.sh`.
 - A test for a bug must fail without the fix.
 - Tests give the same result every time: no dependence on network, clock, order or a fast computer.
 - Create test data in temporary folders under `.build/`. `Scripts/test.sh` sets `TMPDIR` there. Never point a test at the user's own data.
+- Contact only fakes that the test itself started, on a port chosen by the system. Block everything else, including other services on this computer (TEST-007).
 - Use fakes or recorded responses for hardware and external services (TEST-001). Remove private values from recordings.
 
 Automate every check (TEST-003). Ask the user only for what needs something real, or human judgement.

@@ -1,6 +1,6 @@
 # Start here
 
-**Pack version:** 0.2.0
+**Pack version:** 0.3.0
 
 A starter pack for building software with a coding agent. The documents carry the project's memory, so that any new agent session can pick up the work without the earlier conversation.
 
@@ -10,7 +10,7 @@ The pack does not depend on a language, a platform or another project.
 1. Copy everything in this folder, including files that start with a dot, into the root of the new project. Leave out `.git`, `README.md`, `HUMANS.md` and `LICENSE`, which belong to the pack itself. `HUMANS.md` has a command for this. In an existing project, compare files with the same name first, so that nothing is overwritten.
 2. Open the project in your editor and start an agent session.
 3. Paste the setup prompt below.
-4. When setup is complete, delete `START-HERE.md` and `OPTIONAL-RULES.md`.
+4. When setup is complete, and TBD-003 in the specification is resolved, delete `START-HERE.md` and `OPTIONAL-RULES.md`.
 
 Text in double braces, such as `{{PROJECT_NAME}}`, is to be filled in. This lists what is left:
 
