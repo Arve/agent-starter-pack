@@ -50,6 +50,17 @@ You need `git`, `rsync` and a coding agent. Commit or back up your project first
 
 `Scripts/build.sh` and `Scripts/test.sh` fail until setup has filled in your project's own commands. That is intended.
 
+## Limits for Claude Code
+`.claude/settings.json` backs up some of the rules with technical limits. Claude Code reads it when you work in the project. Other agents ignore it, and need their own equivalent.
+
+- The file tools cannot read or write outside the project folder.
+- Shell commands run in a sandbox that limits what they can read, write and reach on the network. They cannot leave it.
+- Claude asks before deleting with `rm`, and before it commits, merges or pushes.
+
+Expect some friction. Tools that keep caches or settings in your home folder may fail until you allow those folders, and network access may need your approval. The sandbox works on macOS, Linux and WSL. Where it cannot start, Claude Code is set to stop instead of running without it.
+
+If you already have a `.claude/settings.json`, the copy command keeps yours, and you must merge the two by hand.
+
 ## What to read
 | File | Why |
 |---|---|
@@ -59,7 +70,7 @@ You need `git`, `rsync` and a coding agent. Commit or back up your project first
 | [OPTIONAL-RULES.md](OPTIONAL-RULES.md) | Rules that suit only some projects |
 
 ## What it cannot promise
-Rules in a document are instructions, not a lock. An agent can misread or ignore them. Keep backups, commit often, read what the agent asks you to approve, and use your tool's sandbox and permission settings.
+Rules in a document are instructions, not a lock. An agent can misread or ignore them. Keep backups, commit often, read what the agent asks you to approve, and keep your tool's sandbox and permission settings on. They reduce the risk, but they do not remove it, and inside the project folder the agent can still do damage.
 
 The pack is new, and its setup has not yet been tried in a real project.
 

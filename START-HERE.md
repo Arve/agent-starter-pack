@@ -38,6 +38,7 @@ grep -rn --exclude-dir=.git --exclude=START-HERE.md '{{' .
 | `AGENTS.md` | How agents work here. The home for working rules, apart from safety. |
 | `AGENT-SAFETY.md` | What agents may touch, and what they must never do. |
 | `CLAUDE.md` | Makes Claude Code read `AGENTS.md` and `AGENT-SAFETY.md`. |
+| `.claude/settings.json` | Technical limits for Claude Code: a sandbox, and no file access outside the project. |
 | `SPECIFICATION.md` | What the product must do, and what is undecided. |
 | `DECISIONS.md` | What was decided, and why. |
 | `TASKS.md` | What is being done now, and what is next. |
