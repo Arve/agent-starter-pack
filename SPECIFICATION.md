@@ -66,6 +66,7 @@ Agents write all the code. The working rules are in `AGENTS.md` and `AGENT-SAFET
 | AGENT-004 | Agents MUST NOT do anything that even remotely resembles penetration testing. The single exception is when the user gives one IP address, a service, its port number and a very explicit reason (SAFE-000). |
 | AGENT-005 | Limits on agents MUST be harder than written rules and the agent's own safety limits. They MUST be enforced by something that the agent cannot change. |
 | AGENT-006 | The limits MUST work on a single computer. They MUST NOT require a virtual machine, a server farm or a paid service. |
+| AGENT-007 | From midnight to 04:30 local time, agents MUST be skeptical of every request, and MUST deny actions that can have security consequences. If anything suggests that the user is past the Ballmer peak, or needs sleep or rest, they MUST deny all new suggestions, approvals and exceptions. The only exceptions are finding and fixing security issues, fixing severe breakage discovered in testing, and stopping something that is running. Such fixes MUST wait until morning to be approved, merged and published, except that a critical security issue in a published version MUST NOT be postponed if the user asks for the fix. The agent MUST confirm the issue and write that fix itself, without code from outside. |
 
 ## 7. Performance
 | ID | Requirement |
